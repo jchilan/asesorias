@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel · Factura electrónica para asesorías · StackPodium</title>
+<style>
+:root {
+  --bg: #f7f9fc; --card: #fff; --navy: #0b1f3a; --navy-2: #08182e; --blue: #1e40af;
+  --btn: #2563eb; --btn-hover: #1d4ed8; --accent: #3b82f6; --glow: #60a5fa; --chip: #dbeafe;
+  --tint: #eff6ff; --ink: #334155; --heading: #0b1f3a; --muted: #475569; --line: #e2e8f0;
+  --ok: #047857; --ok-bg: #d1fae5; --warn: #92400e; --warn-bg: #fef3c7; --mid: #1e40af; --mid-bg: #dbeafe;
+  --off: #475569; --off-bg: #e2e8f0;
+  --body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 28px rgba(15,23,42,.06);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+a { color: var(--btn); }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.wrap { width: min(1180px, 100%); margin: 0 auto; padding: 0 20px; }
+header.top { background: linear-gradient(120deg, var(--navy-2), var(--navy) 55%, #13336b); color: #fff; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; }
+.logo { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, var(--accent), var(--glow)); display: grid; place-items: center; font-size: 13px; }
+.brand small { font-weight: 500; color: #bfdbfe; font-size: 13px; }
+.top nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.top nav button { background: transparent; border: 1px solid rgba(255,255,255,.18); color: #dbeafe; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.top nav button[aria-current="page"] { background: #fff; color: var(--navy); border-color: #fff; font-weight: 600; }
+main { padding: 28px 0 60px; }
+h1 { color: var(--heading); font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
+h2 { color: var(--heading); font-size: 19px; margin: 0 0 12px; }
+h3 { color: var(--heading); font-size: 16px; margin: 0 0 8px; }
+.lead { color: var(--muted); margin: 0 0 22px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 20px; }
+.grid { display: grid; gap: 16px; }
+.kpis { grid-template-columns: repeat(5, 1fr); margin-bottom: 18px; }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.kpi { padding: 16px 18px; }
+.kpi b { display: block; font-size: 28px; color: var(--navy); line-height: 1.1; }
+.kpi span { font-size: 13px; color: var(--muted); }
+.kpi.ok b { color: var(--ok); } .kpi.mid b { color: var(--mid); } .kpi.warn b { color: var(--warn); }
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--btn); color: #fff; border: 0; border-radius: 10px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--btn-hover); }
+.btn.ghost { background: #fff; color: var(--blue); border: 1px solid #bfdbfe; }
+.btn.ghost:hover { background: var(--tint); }
+.btn.danger { background: #fff; color: #b91c1c; border: 1px solid #fecaca; }
+.btn.small { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.spread { justify-content: space-between; }
+input[type=text], input[type=email], input[type=number], input[type=search], select, textarea {
+  font: inherit; color: var(--ink); border: 1px solid #cbd5e1; border-radius: 9px; padding: 8px 10px; background: #fff; width: 100%; }
+textarea { min-height: 220px; resize: vertical; line-height: 1.5; }
+label { font-weight: 600; color: var(--heading); font-size: 14px; display: block; margin-bottom: 4px; }
+.field { margin-bottom: 12px; }
+.hint { font-size: 13px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--line); background: #f8fafc; }
+td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:hover td { background: #fafcff; }
+.tablewrap { overflow-x: auto; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.b-ok { background: var(--ok-bg); color: var(--ok); } .b-mid { background: var(--mid-bg); color: var(--mid); }
+.b-warn { background: var(--warn-bg); color: var(--warn); } .b-off { background: var(--off-bg); color: var(--off); }
+.muted { color: var(--muted); font-size: 13px; }
+.empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+.notice { background: var(--tint); border: 1px solid #bfdbfe; border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--navy); }
+.notice.warn { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+dialog { border: 0; border-radius: 16px; padding: 0; width: min(760px, 94vw); box-shadow: 0 30px 80px rgba(15,23,42,.35); }
+dialog::backdrop { background: rgba(8,24,46,.55); }
+.dlg-head { background: var(--navy); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.dlg-head h2 { color: #fff; margin: 0; font-size: 17px; }
+.dlg-head button { background: transparent; border: 0; color: #fff; font-size: 22px; cursor: pointer; }
+.dlg-body { padding: 20px; max-height: 72vh; overflow: auto; }
+.q { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.q legend { font-weight: 700; color: var(--heading); padding: 0 4px; }
+.q label { display: inline-flex; gap: 6px; align-items: center; font-weight: 500; margin: 4px 14px 0 0; color: var(--ink); }
+.route { border-left: 4px solid var(--accent); background: var(--tint); padding: 10px 14px; border-radius: 0 10px 10px 0; margin: 10px 0; }
+.gate { max-width: 680px; margin: 30px auto; }
+.gate ul { padding-left: 20px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.tabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
+.tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; box-shadow: var(--shadow); font-size: 14px; display: none; z-index: 50; }
+footer { border-top: 1px solid var(--line); padding: 18px 0; font-size: 13px; color: var(--muted); }
+footer a { color: var(--muted); margin-right: 14px; }
+.hidden { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="logo">◆</span> StackPodium <small>· Factura electrónica para asesorías</small></a>
+    <nav id="nav" class="hidden" aria-label="Secciones del panel">
+      <button data-view="cartera" aria-current="page">Cartera</button>
+      <button data-view="importar">Importar CSV</button>
+      <button data-view="ajustes">Despacho y datos</button>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="wrap">
+
+    <!-- Aceptación de condiciones -->
+    <section id="gate" class="gate card hidden" aria-labelledby="gate-t">
+      <h1 id="gate-t">Antes de empezar</h1>
+      <p class="lead">Este panel ordena la migración de tu cartera a la factura electrónica: calcula la fecha de obligación de cada cliente, te ayuda a recoger un cuestionario corto y prepara borradores de aviso que tú revisas y envías desde tu correo.</p>
+      <div class="notice">
+        <b>Dónde se guardan los datos.</b> Todo lo que introduces se guarda solo en este navegador, en este ordenador. No se envía a StackPodium ni a ningún servidor. Si cambias de ordenador o borras los datos del navegador, usa «Exportar copia» para no perderlos.
+      </div>
+      <ul>
+        <li>No emite facturas, no las envía a Hacienda y no sustituye al programa de facturación de tus clientes.</li>
+        <li>Las fechas y rutas son orientativas, con su fuente. No es asesoramiento fiscal ni jurídico.</li>
+      </ul>
+      <form id="gate-form">
+        <div class="field">
+          <label for="g-despacho">Nombre del despacho</label>
+          <input type="text" id="g-despacho" required autocomplete="organization">
+        </div>
+        <label style="font-weight:500;display:flex;gap:8px;align-items:flex-start">
+          <input type="checkbox" id="g-acepto" required style="margin-top:4px">
+          <span>He leído y acepto las <a href="../condiciones.html" target="_blank" rel="noopener">condiciones de contratación</a> y la <a href="../privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span>
+        </label>
+        <p class="row" style="margin-top:16px"><button class="btn" type="submit">Entrar al panel</button></p>
+      </form>
+    </section>
+
+    <!-- Cartera -->
+    <section id="v-cartera" class="hidden" aria-labelledby="c-t">
+      <div class="row spread" style="margin-bottom:4px">
+        <h1 id="c-t">Tu cartera</h1>
+        <div class="row">
+          <button class="btn ghost" id="btn-nuevo">+ Añadir cliente</button>
+          <button class="btn ghost" id="btn-export-csv">Exportar a CSV</button>
+        </div>
+      </div>
+      <p class="lead" id="c-lead">Estado de la migración a la factura electrónica, cliente a cliente.</p>
+
+      <div class="grid kpis" id="kpis"></div>
+
+      <div class="card">
+        <div class="row spread" style="margin-bottom:12px">
+          <div class="tabs" id="filtros" role="group" aria-label="Filtrar por estado"></div>
+          <div style="min-width:240px"><label class="sr" for="buscar">Buscar cliente</label><input type="search" id="buscar" placeholder="Buscar por nombre o NIF"></div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Cliente</th><th>Tipo</th><th>Obligación</th><th>Ruta recomendada</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="tabla"></tbody>
+          </table>
+        </div>
+        <div id="vacio" class="empty hidden">
+          <h3>Aún no hay clientes</h3>
+          <p>Importa tu cartera desde un CSV o añade el primer cliente a mano.</p>
+          <p class="row" style="justify-content:center"><button class="btn" data-go="importar">Importar CSV</button></p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Calendario que usa el panel</h3>
+        <p class="muted" style="margin:0">Factura electrónica entre empresas y profesionales: <b>6 de octubre de 2027</b> para quienes superen 8 millones de euros de volumen de operaciones y <b>6 de octubre de 2028</b> para el resto. Fuente: <a href="https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html" target="_blank" rel="noopener">Agencia Tributaria, calendario de implantación</a>. Si la norma cambia, actualizamos las fechas.</p>
+      </div>
+    </section>
+
+    <!-- Importar -->
+    <section id="v-importar" class="hidden" aria-labelledby="i-t">
+      <h1 id="i-t">Importar tu cartera</h1>
+      <p class="lead">Sube un CSV exportado de tu programa o de una hoja de cálculo. Una fila por cliente.</p>
+      <div class="grid" style="grid-template-columns: 1.2fr 1fr">
+        <div class="card">
+          <h3>1. Elige el archivo</h3>
+          <input type="file" id="csv-file" accept=".csv,text/csv">
+          <p class="hint">Separador coma o punto y coma. La primera fila debe tener los nombres de las columnas.</p>
+          <div id="csv-preview"></div>
+        </div>
+        <div class="card">
+          <h3>Columnas que reconoce</h3>
+          <ul class="muted" style="padding-left:18px;margin-top:0">
+            <li><b>nombre</b> (obligatoria)</li>
+            <li><b>nif</b></li>
+            <li><b>tipo</b>: autónomo o sociedad</li>
+            <li><b>email</b></li>
+            <li><b>volumen</b>: volumen de operaciones del último año, en euros</li>
+          </ul>
+          <p><a class="btn ghost small" href="plantilla-clientes.csv" download>Descargar plantilla CSV</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ajustes -->
+    <section id="v-ajustes" class="hidden" aria-labelledby="a-t">
+      <h1 id="a-t">Despacho y datos</h1>
+      <p class="lead">Datos que aparecen en los avisos y gestión de la información guardada.</p>
+      <div class="grid" style="grid-template-columns: 1fr 1fr">
+        <form class="card" id="ajustes-form">
+          <h3>Tu despacho</h3>
+          <div class="field"><label for="s-despacho">Nombre del despacho</label><input type="text" id="s-despacho"></div>
+          <div class="field"><label for="s-firma">Firma de los avisos</label><textarea id="s-firma" style="min-height:90px" placeholder="Nombre y apellidos&#10;Teléfono"></textarea></div>
+          <button class="btn" type="submit">Guardar</button>
+          <p class="muted" id="s-acepto"></p>
+        </form>
+        <div class="card">
+          <h3>Tus datos</h3>
+          <p class="muted">Todo se guarda solo en este navegador. Haz una copia de vez en cuando y guárdala en un sitio seguro.</p>
+          <p class="row"><button class="btn ghost" id="btn-backup">Exportar copia (JSON)</button>
+          <label class="btn ghost" style="margin:0;font-weight:600;color:var(--blue)">Restaurar copia<input type="file" id="restore-file" accept=".json,application/json" class="sr"></label></p>
+          <p class="row"><button class="btn ghost" id="btn-export-csv2">Exportar cartera a CSV</button></p>
+          <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+          <h3>Borrar todo</h3>
+          <p class="muted">Elimina de este navegador la cartera, los cuestionarios y los ajustes. No se puede deshacer.</p>
+          <button class="btn danger" id="btn-borrar">Borrar todos los datos</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../condiciones.html">Condiciones</a><a href="../privacidad.html">Privacidad</a><a href="../aviso-legal.html">Aviso legal</a>
+    <span>Orientativo, con fuentes. No es asesoramiento fiscal ni jurídico.</span>
+  </div>
+</footer>
+
+<!-- Ficha de cliente -->
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg-head"><h2 id="dlg-t">Cliente</h2><button type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<!-- Confirmación de borrado -->
+<dialog id="dlg-confirm" aria-labelledby="dc-t">
+  <div class="dlg-head"><h2 id="dc-t">Confirmar</h2><button type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="dlg-body">
+    <p id="dc-text"></p>
+    <p class="row"><button class="btn danger" id="dc-ok">Sí, borrar</button><button class="btn ghost" data-close>Cancelar</button></p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "sp_fe_panel_v1";
+  var TERMS_VERSION = "2026-12";
+  var FUENTE = "https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html";
+  var UMBRAL = 8000000;
+
+  // ---------- almacenamiento ----------
+  var mem = null;
+  function blank() { return { despacho: "", firma: "", acepto: null, clientes: [] }; }
+  function load() {
+    if (mem) return mem;
+    try { var raw = localStorage.getItem(KEY); mem = raw ? JSON.parse(raw) : blank(); }
+    catch (e) { mem = blank(); }
+    if (!Array.isArray(mem.clientes)) mem.clientes = [];
+    return mem;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(mem)); }
+    catch (e) { toast("No se ha podido guardar en este navegador. Exporta una copia para no perder los cambios."); }
+  }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  // ---------- utilidades ----------
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function toast(msg) { var t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.display = "none"; }, 3200); }
+  function fmtFecha(iso) { var d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }); }
+  function fmtEur(n) { return n == null || isNaN(n) ? "—" : Number(n).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " €"; }
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim(); }
+  function parseNum(v) {
+    if (v == null) return null; var s = String(v).replace(/[€\s]/g, "");
+    if (!s) return null;
+    if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, "").replace(",", "."); else s = s.replace(/[.,](?=\d{3}(\D|$))/g, "");
+    var n = parseFloat(s); return isNaN(n) ? null : n;
+  }
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("Copiado al portapapeles."); }, fallback);
+    } else fallback();
+    function fallback() { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("Copiado al portapapeles."); } catch (e) { toast("Selecciona el texto y cópialo a mano."); } ta.remove(); }
+  }
+
+  // ---------- reglas ----------
+  function obligacion(c) {
+    var q = c.q || {};
+    if (q.b2b === "no") return { fecha: null, texto: "No afectado por la obligación entre empresas", nota: "Solo factura a particulares. Confírmalo si cambia su actividad." };
+    var vol = c.volumen;
+    if (q.grande === "si") vol = UMBRAL + 1; else if (q.grande === "no" && (vol == null || vol > UMBRAL)) vol = 0;
+    if (vol == null) return { fecha: "2028-10-06", texto: "6 oct. 2028 (provisional)", nota: "Falta el volumen de operaciones. Si supera 8 millones de euros, la fecha es el 6 de octubre de 2027.", provisional: true };
+    if (vol > UMBRAL) return { fecha: "2027-10-06", texto: "6 oct. 2027", nota: "Volumen de operaciones superior a 8 millones de euros." };
+    return { fecha: "2028-10-06", texto: "6 oct. 2028", nota: "Volumen de operaciones de hasta 8 millones de euros." };
+  }
+  function ruta(c) {
+    var q = c.q;
+    if (!q || !q.respondido) return null;
+    if (q.b2b === "no") return { id: "no", titulo: "Sin cambios por ahora", texto: "Solo factura a particulares, así que la obligación de factura electrónica entre empresas no le afecta. Revísalo si empieza a facturar a empresas o profesionales.", cliente: "Como solo facturas a particulares, la obligación entre empresas no te afecta por ahora. Avísanos si empiezas a facturar a empresas o profesionales." };
+    if (q.herramienta === "programa" && q.compatible === "si") return { id: "propio", titulo: "Su propio programa", texto: "Su programa de facturación ya emite factura electrónica. Solo hay que confirmar con el proveedor que estará adaptado antes de su fecha.", cliente: "Tu programa de facturación ya emite factura electrónica. Solo tienes que confirmar con tu proveedor que estará adaptado antes de tu fecha." };
+    if (q.herramienta === "programa") return { id: "proveedor", titulo: "Consultar a su proveedor o plataforma privada", texto: "Usa un programa de facturación, pero no sabe si emite factura electrónica. Que pregunte a su proveedor; si no lo va a incluir, conviene una plataforma privada.", cliente: "Pregunta a tu proveedor si tu programa emitirá factura electrónica. Si no lo va a incluir, te conviene una plataforma privada y te ayudamos a elegirla." };
+    if (q.volumen_facturas === "pocas") return { id: "publica", titulo: "Solución pública gratuita de la AEAT", texto: "Emite pocas facturas y no usa programa de facturación. La solución pública gratuita de la Agencia Tributaria puede bastarle.", cliente: "Como emites pocas facturas y no usas programa de facturación, la solución pública gratuita de la Agencia Tributaria puede bastarte." };
+    return { id: "privada", titulo: "Plataforma privada", texto: "Factura con hojas de cálculo o a mano y con un volumen que no es pequeño. Le conviene una plataforma privada de facturación electrónica.", cliente: "Como facturas con hojas de cálculo o a mano y emites bastantes facturas, te conviene una plataforma privada de facturación electrónica. Te ayudamos a elegirla." };
+  }
+  function estado(c) {
+    var r = ruta(c);
+    if (!r) return c.q && c.q.enviado ? { id: "enviado", txt: "Cuestionario enviado", cls: "b-mid" } : { id: "pendiente", txt: "Pendiente", cls: "b-warn" };
+    if (r.id === "no") return { id: "noafecta", txt: "No afectado", cls: "b-off" };
+    if (r.id === "propio") return { id: "listo", txt: "Listo", cls: "b-ok" };
+    if (c.q && c.q.migrado) return { id: "listo", txt: "Listo", cls: "b-ok" };
+    return { id: "proceso", txt: "En proceso", cls: "b-mid" };
+  }
+
+  // ---------- avisos ----------
+  function firma() { var s = load(); return (s.firma || "").trim() || s.despacho || "Tu asesoría"; }
+  function aviso(c, tipo) {
+    var s = load(), ob = obligacion(c), r = ruta(c), nombre = c.nombre, desp = s.despacho || "nuestro despacho";
+    var fecha = ob.fecha ? fmtFecha(ob.fecha) : null, asunto, cuerpo;
+    if (tipo === "cuestionario") {
+      asunto = "Factura electrónica: 6 preguntas rápidas";
+      cuerpo = "Hola " + nombre + ",\n\nLa factura electrónica entre empresas y profesionales será obligatoria" +
+        (fecha ? " y, según los datos que tenemos, en tu caso a partir del " + fecha : "") + ". Para preparar el cambio con tiempo, necesitamos que nos respondas a estas preguntas (basta con contestar a este correo):\n\n" +
+        cuestionarioTexto() + "\n\nCon tus respuestas te diremos qué opción te conviene y qué pasos dar.\n\nUn saludo,\n" + firma();
+    } else if (tipo === "ruta") {
+      asunto = "Factura electrónica: lo que te recomendamos";
+      cuerpo = "Hola " + nombre + ",\n\nGracias por responder. Con tus datos, esto es lo que vemos:\n\n" +
+        "· Fecha a partir de la que te afecta: " + (fecha || "no te afecta por ahora (solo facturas a particulares)") + ".\n" +
+        "· Opción recomendada: " + (r ? r.titulo : "pendiente de tus respuestas") + ".\n\n" + (r ? r.cliente : "") + "\n\n" +
+        "Si quieres, lo vemos juntos y te ayudamos con los pasos. Quedamos a tu disposición.\n\nUn saludo,\n" + firma();
+    } else {
+      asunto = "Recordatorio: factura electrónica" + (fecha ? " a partir del " + fecha : "");
+      cuerpo = "Hola " + nombre + ",\n\nTe recordamos que la factura electrónica entre empresas y profesionales" + (fecha ? " será obligatoria para ti a partir del " + fecha : " llegará pronto") + ".\n\n" +
+        (r && r.id !== "no" ? "Opción que te recomendamos: " + r.titulo + ". " + r.cliente + "\n\n" : "") +
+        "Si ya lo tienes resuelto, dínoslo y lo marcamos como listo. Si no, te ayudamos a dar el paso.\n\nUn saludo,\n" + firma();
+    }
+    return { asunto: asunto, cuerpo: cuerpo };
+  }
+  var PREGUNTAS = [
+    "1. ¿Emites facturas a empresas o profesionales (no solo a particulares)? Sí / No",
+    "2. ¿Con qué facturas hoy? Programa de facturación / Hoja de cálculo o Word / A mano",
+    "3. Si usas un programa, ¿cuál es? ¿Sabes si emite factura electrónica? Sí / No / No lo sé",
+    "4. ¿Cuántas facturas emites al mes, aproximadamente? Menos de 20 / Entre 20 y 100 / Más de 100",
+    "5. ¿Tu volumen de operaciones del último año superó los 8 millones de euros? Sí / No",
+    "6. ¿Quién se encarga de la facturación en tu empresa (nombre y correo)?"
+  ];
+  function cuestionarioTexto() { return PREGUNTAS.join("\n"); }
+
+  // ---------- vistas ----------
+  var filtro = "todos";
+  function show(view) {
+    var s = load();
+    if (!s.acepto) { $("#gate").classList.remove("hidden"); $("#nav").classList.add("hidden"); $$("main section[id^=v-]").forEach(function (e) { e.classList.add("hidden"); }); return; }
+    $("#gate").classList.add("hidden"); $("#nav").classList.remove("hidden");
+    $$("main section[id^=v-]").forEach(function (e) { e.classList.toggle("hidden", e.id !== "v-" + view); });
+    $$("#nav button").forEach(function (b) { if (b.dataset.view === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    if (view === "cartera") renderCartera();
+    if (view === "ajustes") renderAjustes();
+    window.scrollTo(0, 0);
+  }
+
+  function renderCartera() {
+    var s = load(), cs = s.clientes;
+    $("#c-lead").textContent = (s.despacho ? s.despacho + " · " : "") + "Estado de la migración a la factura electrónica, cliente a cliente.";
+    var cuenta = { listo: 0, proceso: 0, pendiente: 0, enviado: 0, noafecta: 0 }, p2027 = 0;
+    cs.forEach(function (c) { cuenta[estado(c).id]++; if (obligacion(c).fecha === "2027-10-06") p2027++; });
+    $("#kpis").innerHTML =
+      kpi(cs.length, "clientes en cartera", "") + kpi(cuenta.listo, "listos", "ok") + kpi(cuenta.proceso, "en proceso", "mid") +
+      kpi(cuenta.pendiente + cuenta.enviado, "sin cuestionario respondido", "warn") + kpi(p2027, "obligados el 6 oct. 2027", "");
+    var F = [["todos", "Todos"], ["pendiente", "Pendientes"], ["enviado", "Cuestionario enviado"], ["proceso", "En proceso"], ["listo", "Listos"], ["noafecta", "No afectados"]];
+    $("#filtros").innerHTML = F.map(function (f) { return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (filtro === f[0]) + '">' + f[1] + "</button>"; }).join("");
+    var term = norm($("#buscar").value);
+    var lista = cs.filter(function (c) {
+      return (filtro === "todos" || estado(c).id === filtro) && (!term || norm(c.nombre).indexOf(term) >= 0 || norm(c.nif).indexOf(term) >= 0);
+    }).sort(function (a, b) { var fa = obligacion(a).fecha || "9999", fb = obligacion(b).fecha || "9999"; return fa === fb ? a.nombre.localeCompare(b.nombre, "es") : fa < fb ? -1 : 1; });
+    $("#vacio").classList.toggle("hidden", cs.length > 0);
+    $("#tabla").innerHTML = lista.map(function (c) {
+      var ob = obligacion(c), r = ruta(c), e = estado(c);
+      return "<tr><td><b>" + esc(c.nombre) + "</b><div class=muted>" + esc(c.nif || "") + (c.email ? " · " + esc(c.email) : "") + "</div></td>" +
+        "<td>" + esc(c.tipo || "—") + "</td>" +
+        "<td>" + esc(ob.texto) + (ob.provisional ? '<div class="muted">falta el volumen</div>' : "") + "</td>" +
+        "<td>" + (r ? esc(r.titulo) : '<span class="muted">Falta el cuestionario</span>') + "</td>" +
+        '<td><span class="badge ' + e.cls + '">' + e.txt + "</span></td>" +
+        '<td><button class="btn small ghost" data-open="' + c.id + '">Abrir</button></td></tr>';
+    }).join("") || (cs.length ? '<tr><td colspan="6" class="muted">Ningún cliente con este filtro.</td></tr>' : "");
+  }
+  function kpi(n, t, cls) { return '<div class="card kpi ' + cls + '"><b>' + n + "</b><span>" + t + "</span></div>"; }
+
+  // ---------- ficha ----------
+  var actual = null, pestana = "datos";
+  function abrir(id, tab) {
+    var c = id ? load().clientes.find(function (x) { return x.id === id; }) : { id: null, nombre: "", nif: "", tipo: "", email: "", volumen: null, q: {} };
+    if (!c) return;
+    actual = JSON.parse(JSON.stringify(c)); if (!actual.q) actual.q = {};
+    pestana = tab || (id ? "cuestionario" : "datos");
+    renderFicha(); var d = $("#dlg"); if (!d.open) d.showModal();
+  }
+  function renderFicha() {
+    var c = actual, nuevo = !c.id;
+    $("#dlg-t").textContent = nuevo ? "Nuevo cliente" : c.nombre;
+    var tabs = nuevo ? [["datos", "Datos"]] : [["cuestionario", "Cuestionario"], ["avisos", "Avisos"], ["datos", "Datos"]];
+    var h = '<div class="tabs">' + tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (pestana === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
+    if (!nuevo) {
+      var ob = obligacion(c), e = estado(c);
+      h += '<div class="row" style="margin-bottom:12px"><span class="badge ' + e.cls + '">' + e.txt + "</span><span class=muted>Obligación: <b>" + esc(ob.texto) + "</b> · " + esc(ob.nota) + ' <a href="' + FUENTE + '" target="_blank" rel="noopener">Fuente</a></span></div>';
+    }
+    if (pestana === "datos") h += fichaDatos(c);
+    else if (pestana === "cuestionario") h += fichaCuestionario(c);
+    else h += fichaAvisos(c);
+    $("#dlg-body").innerHTML = h;
+  }
+  function fichaDatos(c) {
+    return '<form id="f-datos"><div class="grid" style="grid-template-columns:1fr 1fr">' +
+      campo("Nombre o razón social", "nombre", c.nombre, "text", true) + campo("NIF", "nif", c.nif, "text") +
+      '<div class="field"><label for="f-tipo">Tipo</label><select id="f-tipo" name="tipo"><option value="">—</option>' +
+      ["Autónomo", "Sociedad"].map(function (t) { return "<option" + (c.tipo === t ? " selected" : "") + ">" + t + "</option>"; }).join("") + "</select></div>" +
+      campo("Correo electrónico", "email", c.email, "email") +
+      campo("Volumen de operaciones del último año (€)", "volumen", c.volumen == null ? "" : c.volumen, "number") +
+      "</div><p class=hint>El volumen decide la fecha: más de 8 millones de euros, 6 de octubre de 2027; el resto, 6 de octubre de 2028.</p>" +
+      '<p class="row spread"><span class="row"><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-close>Cancelar</button></span>' +
+      (c.id ? '<button class="btn danger small" type="button" id="f-borrar">Borrar este cliente</button>' : "") + "</p></form>";
+  }
+  function campo(l, n, v, t, req) { return '<div class="field"><label for="f-' + n + '">' + l + '</label><input id="f-' + n + '" name="' + n + '" type="' + t + '" value="' + esc(v) + '"' + (req ? " required" : "") + (t === "number" ? ' min="0" step="1"' : "") + "></div>"; }
+  function radios(name, label, opts, val) {
+    return '<fieldset class="q"><legend>' + label + "</legend>" + opts.map(function (o) {
+      return '<label><input type="radio" name="' + name + '" value="' + o[0] + '"' + (val === o[0] ? " checked" : "") + "> " + o[1] + "</label>";
+    }).join("") + "</fieldset>";
+  }
+  function fichaCuestionario(c) {
+    var q = c.q, r = ruta(c);
+    return '<div class="notice" style="margin-bottom:12px">Envía el cuestionario al cliente desde la pestaña <b>Avisos</b> y anota aquí sus respuestas. La ruta recomendada se calcula sola.</div>' +
+      '<form id="f-q">' +
+      radios("b2b", "1. ¿Emite facturas a empresas o profesionales?", [["si", "Sí"], ["no", "No, solo a particulares"]], q.b2b) +
+      radios("herramienta", "2. ¿Con qué factura hoy?", [["programa", "Programa de facturación"], ["hoja", "Hoja de cálculo o Word"], ["mano", "A mano"]], q.herramienta) +
+      radios("compatible", "3. Si usa un programa, ¿emite factura electrónica?", [["si", "Sí"], ["no", "No"], ["nose", "No lo sabe"]], q.compatible) +
+      radios("volumen_facturas", "4. Facturas al mes", [["pocas", "Menos de 20"], ["medias", "Entre 20 y 100"], ["muchas", "Más de 100"]], q.volumen_facturas) +
+      radios("grande", "5. ¿Volumen de operaciones superior a 8 millones de euros?", [["si", "Sí"], ["no", "No"]], q.grande) +
+      '<div class="field"><label for="q-contacto">6. Persona de contacto para la facturación</label><input type="text" id="q-contacto" name="contacto" value="' + esc(q.contacto || "") + '"></div>' +
+      (r ? '<div class="route"><b>Ruta recomendada: ' + esc(r.titulo) + "</b><br>" + esc(r.texto) + "</div>" : "") +
+      '<label style="font-weight:500;display:flex;gap:8px"><input type="checkbox" name="migrado"' + (q.migrado ? " checked" : "") + "> Ya ha completado el cambio (marcar como listo)</label>" +
+      '<p class="row" style="margin-top:14px"><button class="btn" type="submit">Guardar respuestas</button><button class="btn ghost" type="button" data-close>Cerrar</button></p></form>';
+  }
+  function fichaAvisos(c) {
+    var opts = [["cuestionario", "Enviar el cuestionario"], ["ruta", "Recomendación de ruta"], ["recordatorio", "Recordatorio de fecha"]];
+    var tipo = fichaAvisos.tipo || (ruta(c) ? "ruta" : "cuestionario");
+    var a = aviso(c, tipo);
+    return '<div class="tabs" role="group" aria-label="Tipo de aviso">' + opts.map(function (o) { return '<button type="button" data-aviso="' + o[0] + '" aria-pressed="' + (tipo === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="field"><label for="av-asunto">Asunto</label><input type="text" id="av-asunto" value="' + esc(a.asunto) + '"></div>' +
+      '<div class="field"><label for="av-cuerpo">Borrador (puedes editarlo)</label><textarea id="av-cuerpo">' + esc(a.cuerpo) + "</textarea></div>" +
+      '<p class="row"><button class="btn" type="button" id="av-mail"' + (c.email ? "" : " disabled") + '>Abrir en mi correo</button><button class="btn ghost" type="button" id="av-copiar">Copiar texto</button>' +
+      (tipo === "cuestionario" ? '<button class="btn ghost" type="button" id="av-enviado">Marcar cuestionario como enviado</button>' : "") + "</p>" +
+      (c.email ? "" : '<p class="muted">Añade el correo del cliente en «Datos» para abrirlo directamente en tu correo.</p>') +
+      '<p class="muted">Revisa el borrador antes de enviarlo. Se envía desde tu propio correo; el panel no envía nada.</p>';
+  }
+  function guardarCliente(c) {
+    var s = load(), i = s.clientes.findIndex(function (x) { return x.id === c.id; });
+    if (!c.id) { c.id = uid(); c.creado = new Date().toISOString(); s.clientes.push(c); } else s.clientes[i] = c;
+    save(); actual = JSON.parse(JSON.stringify(c)); renderCartera();
+  }
+
+  // ---------- CSV ----------
+  function parseCSV(text) {
+    text = text.replace(/^﻿/, "");
+    var first = text.split(/\r?\n/)[0] || "", sep = (first.split(";").length > first.split(",").length) ? ";" : ",";
+    var rows = [], row = [], f = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === sep) { row.push(f); f = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+      else f += ch;
+    }
+    if (f !== "" || row.length) { row.push(f); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim() !== ""; }); });
+  }
+  var ALIAS = { nombre: ["nombre", "razon social", "cliente", "nombre o razon social", "empresa"], nif: ["nif", "cif", "dni", "nif/cif"], tipo: ["tipo", "forma juridica"], email: ["email", "correo", "e-mail", "correo electronico"], volumen: ["volumen", "volumen de operaciones", "facturacion", "volumen operaciones"] };
+  var pendienteImport = null;
+  function mapear(rows) {
+    var head = rows[0].map(norm), idx = {};
+    Object.keys(ALIAS).forEach(function (k) { idx[k] = head.findIndex(function (h) { return ALIAS[k].indexOf(h) >= 0; }); });
+    if (idx.nombre < 0) return { error: "No encuentro la columna «nombre». Revisa la primera fila o usa la plantilla." };
+    var out = rows.slice(1).map(function (r) {
+      var t = idx.tipo >= 0 ? norm(r[idx.tipo]) : "";
+      return { id: uid(), creado: new Date().toISOString(), nombre: String(r[idx.nombre] || "").trim(),
+        nif: idx.nif >= 0 ? String(r[idx.nif] || "").trim().toUpperCase() : "",
+        tipo: /soc|s\.?l|s\.?a/.test(t) ? "Sociedad" : /aut/.test(t) ? "Autónomo" : "",
+        email: idx.email >= 0 ? String(r[idx.email] || "").trim() : "",
+        volumen: idx.volumen >= 0 ? parseNum(r[idx.volumen]) : null, q: {} };
+    }).filter(function (c) { return c.nombre; });
+    return { clientes: out, columnas: Object.keys(idx).filter(function (k) { return idx[k] >= 0; }) };
+  }
+  function toCSV() {
+    var head = ["nombre", "nif", "tipo", "email", "volumen", "fecha_obligacion", "estado", "ruta_recomendada", "contacto_facturacion"];
+    var lines = [head.join(";")].concat(load().clientes.map(function (c) {
+      var ob = obligacion(c), r = ruta(c);
+      return [c.nombre, c.nif, c.tipo, c.email, c.volumen == null ? "" : c.volumen, ob.fecha || "no afectado", estado(c).txt, r ? r.titulo : "", (c.q && c.q.contacto) || ""]
+        .map(function (v) { v = String(v == null ? "" : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(";");
+    }));
+    return "﻿" + lines.join("\r\n");
+  }
+  function hoy() { return new Date().toISOString().slice(0, 10); }
+
+  // ---------- eventos ----------
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("button, [data-go]"); if (!t) return;
+    if (t.dataset.view) show(t.dataset.view);
+    else if (t.dataset.go) show(t.dataset.go);
+    else if (t.dataset.f) { filtro = t.dataset.f; renderCartera(); }
+    else if (t.dataset.open) { fichaAvisos.tipo = null; abrir(t.dataset.open); }
+    else if (t.dataset.tab) { pestana = t.dataset.tab; renderFicha(); }
+    else if (t.dataset.aviso) { fichaAvisos.tipo = t.dataset.aviso; renderFicha(); }
+    else if (t.hasAttribute("data-close")) { var d = t.closest("dialog"); if (d) d.close(); }
+    else if (t.id === "btn-nuevo") abrir(null);
+    else if (t.id === "btn-export-csv" || t.id === "btn-export-csv2") { if (!load().clientes.length) return toast("No hay clientes que exportar."); download("cartera-factura-electronica-" + hoy() + ".csv", toCSV(), "text/csv;charset=utf-8"); }
+    else if (t.id === "btn-backup") download("copia-panel-factura-electronica-" + hoy() + ".json", JSON.stringify(load(), null, 2), "application/json");
+    else if (t.id === "btn-borrar") confirmar("Se borrarán de este navegador la cartera, los cuestionarios y los ajustes. ¿Seguro?", function () {
+      try { localStorage.removeItem(KEY); } catch (e) {} mem = blank(); toast("Datos borrados."); show("cartera");
+    });
+    else if (t.id === "f-borrar") confirmar("¿Borrar a " + actual.nombre + " y sus respuestas?", function () {
+      var s = load(); s.clientes = s.clientes.filter(function (x) { return x.id !== actual.id; }); save(); $("#dlg").close(); renderCartera(); toast("Cliente borrado.");
+    });
+    else if (t.id === "av-copiar") copy("Asunto: " + $("#av-asunto").value + "\n\n" + $("#av-cuerpo").value);
+    else if (t.id === "av-mail") { location.href = "mailto:" + encodeURIComponent(actual.email) + "?subject=" + encodeURIComponent($("#av-asunto").value) + "&body=" + encodeURIComponent($("#av-cuerpo").value); }
+    else if (t.id === "av-enviado") { actual.q.enviado = hoy(); guardarCliente(actual); renderFicha(); toast("Marcado como enviado."); }
+    else if (t.id === "imp-ok" && pendienteImport) {
+      var s = load(), nifs = {}; s.clientes.forEach(function (c) { if (c.nif) nifs[c.nif] = true; });
+      var nuevos = pendienteImport.filter(function (c) { return !c.nif || !nifs[c.nif]; }), dup = pendienteImport.length - nuevos.length;
+      s.clientes = s.clientes.concat(nuevos); save(); pendienteImport = null; $("#csv-file").value = ""; $("#csv-preview").innerHTML = "";
+      toast(nuevos.length + " clientes importados" + (dup ? " · " + dup + " ya estaban (mismo NIF)" : "") + "."); show("cartera");
+    }
+  });
+  function confirmar(texto, fn) { $("#dc-text").textContent = texto; var d = $("#dlg-confirm"); $("#dc-ok").onclick = function () { d.close(); fn(); }; d.showModal(); }
+
+  document.addEventListener("submit", function (ev) {
+    var f = ev.target; ev.preventDefault();
+    if (f.id === "gate-form") {
+      var s = load(); s.despacho = $("#g-despacho").value.trim(); s.acepto = { fecha: new Date().toISOString(), version: TERMS_VERSION }; save(); show("cartera");
+    } else if (f.id === "f-datos") {
+      var fd = new FormData(f);
+      actual.nombre = String(fd.get("nombre")).trim(); actual.nif = String(fd.get("nif")).trim().toUpperCase();
+      actual.tipo = fd.get("tipo"); actual.email = String(fd.get("email")).trim(); actual.volumen = parseNum(fd.get("volumen"));
+      var era = !actual.id; guardarCliente(actual); toast("Cliente guardado."); if (era) { pestana = "cuestionario"; } renderFicha();
+    } else if (f.id === "f-q") {
+      var q = actual.q, fq = new FormData(f);
+      ["b2b", "herramienta", "compatible", "volumen_facturas", "grande"].forEach(function (k) { q[k] = fq.get(k) || q[k] || null; });
+      q.contacto = String(fq.get("contacto") || "").trim(); q.migrado = fq.get("migrado") === "on";
+      q.respondido = !!(q.b2b === "no" || (q.b2b && q.herramienta));
+      guardarCliente(actual); renderFicha(); toast(q.respondido ? "Respuestas guardadas." : "Guardado. Faltan respuestas para recomendar una ruta.");
+    } else if (f.id === "ajustes-form") {
+      var s2 = load(); s2.despacho = $("#s-despacho").value.trim(); s2.firma = $("#s-firma").value; save(); toast("Ajustes guardados.");
+    }
+  });
+
+  $("#buscar").addEventListener("input", renderCartera);
+  $("#csv-file").addEventListener("change", function () {
+    var file = this.files[0]; if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var rows = parseCSV(String(rd.result)), box = $("#csv-preview");
+      if (rows.length < 2) { box.innerHTML = '<p class="notice warn">El archivo está vacío o solo tiene la fila de títulos.</p>'; return; }
+      var m = mapear(rows);
+      if (m.error) { box.innerHTML = '<p class="notice warn">' + esc(m.error) + "</p>"; return; }
+      pendienteImport = m.clientes;
+      box.innerHTML = '<h3 style="margin-top:16px">2. Revisa y confirma</h3><p class="muted">' + m.clientes.length + " clientes · columnas reconocidas: " + esc(m.columnas.join(", ")) + "</p>" +
+        '<div class="tablewrap"><table><thead><tr><th>Nombre</th><th>NIF</th><th>Tipo</th><th>Volumen</th></tr></thead><tbody>' +
+        m.clientes.slice(0, 8).map(function (c) { return "<tr><td>" + esc(c.nombre) + "</td><td>" + esc(c.nif) + "</td><td>" + esc(c.tipo || "—") + "</td><td>" + fmtEur(c.volumen) + "</td></tr>"; }).join("") +
+        "</tbody></table></div>" + (m.clientes.length > 8 ? '<p class="muted">… y ' + (m.clientes.length - 8) + " más.</p>" : "") +
+        '<p class="row" style="margin-top:12px"><button class="btn" id="imp-ok">Importar ' + m.clientes.length + " clientes</button></p>";
+    };
+    rd.readAsText(file, "utf-8");
+  });
+  $("#restore-file").addEventListener("change", function () {
+    var file = this.files[0]; if (!file) return; var rd = new FileReader();
+    rd.onload = function () {
+      try { var d = JSON.parse(String(rd.result)); if (!d || !Array.isArray(d.clientes)) throw 0; mem = d; save(); toast("Copia restaurada: " + d.clientes.length + " clientes."); show("cartera"); }
+      catch (e) { toast("Ese archivo no es una copia válida del panel."); }
+    };
+    rd.readAsText(file);
+  });
+  function renderAjustes() {
+    var s = load(); $("#s-despacho").value = s.despacho || ""; $("#s-firma").value = s.firma || "";
+    $("#s-acepto").textContent = s.acepto ? "Condiciones aceptadas el " + new Date(s.acepto.fecha).toLocaleString("es-ES") + " (versión " + s.acepto.version + ")." : "";
+  }
+
+  show("cartera");
+})();
+</script>
+</body>
+</html>
